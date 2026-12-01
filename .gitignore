@@ -1,0 +1,59 @@
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+credentials.json
+secrets.*
+.tokens/
+
+# Competition data and model artifacts
+tasks/*/public/
+tasks/*/history.jsonl
+tasks/*/training.json
+tasks/*/checkpoint*.npz
+tasks/*/baselines/assets/
+tasks/*/baselines/**/*.npz
+tasks/*/baselines/**/*.pkl
+tasks/*/baselines/**/*.pt
+tasks/*/baselines/**/*.pth
+tasks/*/baselines/**/*.onnx
+tasks/*/baselines/**/*.jsonl
+tasks/B/b-label-provenance.json
+**/*.tar
+**/*.tar.gz
+**/*.zip
+**/*.7z
+
+# Experiment and submission outputs
+runs/
+stage_skill_runs/
+stage3/
+simulation_*
+submit_*
+selfcheck_platform_meta/
+dist/
+out/
+benchmark_cache/
+bench_*
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

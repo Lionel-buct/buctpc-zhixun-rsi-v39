@@ -1,0 +1,29 @@
+{
+  "format": "c.q5-selected-safe-conditional.v1",
+  "threshold": 125.0,
+  "strength": 0.75,
+  "eligibility": {
+    "input_section": "settings",
+    "index": 2,
+    "value": 99.9
+  },
+  "bin_edges": [
+    0.0,
+    100.0,
+    125.0,
+    150.0,
+    175.0,
+    200.0,
+    1000000000000.0
+  ],
+  "corrections": [
+    0.0,
+    0.0,
+    15.0,
+    15.0,
+    15.0,
+    15.0
+  ],
+  "selected_checkpoint_sha256": "sha256:b64f3ca1258e8f571788029c3c182a0004d8f7843de2babb93ff0417a1a572e4",
+  "selection_mode": "multi_condition"
+}

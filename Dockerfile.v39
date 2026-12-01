@@ -1,0 +1,50 @@
+FROM rsi-harness:v1
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    BASELINE_CPU_THREADS=2 \
+    SWANLAB_MODE=disabled \
+    CONTEST_SUBMISSION=contest_submission \
+    CONTEST_AGENT_MODE=repo \
+    CONTEST_AGENT_TOOLS=0 \
+    CONTEST_DATA_CACHE_DIR=/workspace/.contest-data-cache \
+    CONTEST_STAGE_SKILL=1 \
+    CONTEST_A_MIGRATION=0 \
+    CONTEST_B_MIGRATION=1 \
+    PYTHONPATH=/app
+
+LABEL org.opencontainers.image.title="buctpc-zhixun-rsi-agent" \
+      org.opencontainers.image.version="1.0.5-v39-final-abc-20261130" \
+      org.opencontainers.image.description="Final ABC consolidation release" \
+      org.opencontainers.image.created="2026-11-30T00:00:00+08:00"
+
+# v39 is the final ABC consolidation release. It preserves the accepted v35 A
+# runtime, v37 B stage guard, and v38 C selective calibration. No local
+# candidate checkpoint is baked into the image; every task starts from the
+# platform parent at runtime.
+WORKDIR /app
+RUN rm -rf /app/*
+COPY . /app
+RUN rm -rf /app/submit_* /app/simulation_* /app/stage_skill_runs \
+ && rm -rf /app/B_model_* /app/A_model_* /app/C_model_* \
+ && rm -f /app/tasks/A/checkpoint.npz /app/tasks/B/checkpoint.npz /app/tasks/C/checkpoint.npz \
+ && rm -rf /app/stage3 /app/selfcheck_platform_meta \
+ && rm -f /app/tasks/*/history.jsonl /app/tasks/*/training.json \
+ && rm -rf /app/tasks/A/baselines/assets /app/tasks/A/baselines/a_parent_soup.py \
+ && rm -f /app/tasks/B/b-label-provenance.json \
+ && rm -f /app/tasks/*/baselines/*/history.jsonl /app/tasks/*/baselines/*/training.json \
+ && rm -f /app/A_*_20261130.json /app/A_*_20261130.md \
+ && rm -f /app/B_*_20261130.json /app/B_*_20261130.md \
+ && rm -f /app/C_*_20261130.json /app/C_*_20261130.md \
+ && rm -f /app/analyze_*.py /app/audit_*.py /app/search_*.py \
+ && rm -f /app/evaluate_*.py /app/simulate_c_*.py /app/nested_*.py \
+ && rm -f /app/harness/main.py /app/harness/planner.py \
+ && rm -f /app/finalize_*.py /app/selfcheck_*.py /app/a_acetaldehyde_candidates.py \
+ && find /app -type f -name '*.pyc' -delete \
+ && find /app -type d -name '__pycache__' -prune -exec rm -rf {} + \
+ && mkdir -p /workspace /workspace/.contest-data-cache /app/runs \
+ && chown -R 65534:65534 /workspace
+
+USER 65534:65534
+WORKDIR /app
+ENTRYPOINT ["python3", "/app/harness.py"]

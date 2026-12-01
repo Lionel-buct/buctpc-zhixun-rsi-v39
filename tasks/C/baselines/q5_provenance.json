@@ -1,0 +1,27 @@
+{
+  "format": "c.q5-calibration-provenance.v1",
+  "candidate": "Q5 seed-stable selected-preserving conditional correction",
+  "selected_parent_checkpoint_sha256": "sha256:b64f3ca1258e8f571788029c3c182a0004d8f7843de2babb93ff0417a1a572e4",
+  "correction_sha256": "sha256:9cbb70cb1cc50d66d97e76a0f9b842abd4792c3d5dfd7e1f88628b78235f6568",
+  "selection_data": "engine-grouped training out-of-fold predictions only",
+  "public_validation_used_for_selection": false,
+  "hidden_labels_used": false,
+  "public_validation_metrics": {
+    "rmse": 51.43310527551239,
+    "mae": 37.691600674597574,
+    "r2": 0.5798810983286791,
+    "correlation": 0.7616715262736726,
+    "nasa_mean_penalty": 148868.4552193396,
+    "overprediction_rate": 0.5693088637251074,
+    "p95_abs_error": 104.19924911743196,
+    "p99_abs_error": 170.7945751739422,
+    "max_abs_error": 255.55917337510584
+  },
+  "seed_oof_rmse": {
+    "42": 58.035547,
+    "123": 58.278884,
+    "2026": 57.644426
+  },
+  "swanlab_run": "https://swanlab.cn/@Lionel-buct/buctpc-zhixun-rsi/runs/7uv45lu9",
+  "notes": "The candidate reuses the official parent checkpoint and applies a frozen, bounded nonnegative output correction selected from public training OOF residuals."
+}

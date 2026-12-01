@@ -1,0 +1,38 @@
+{
+  "format": "c.selective-rul-calibration.v1",
+  "bin_edges": [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    110.0,
+    125.0,
+    140.0,
+    160.0,
+    185.0,
+    220.0,
+    280.0,
+    1000000000.0
+  ],
+  "corrections": [
+    4.961109139655595,
+    -10.352534148582517,
+    -13.032032475789164,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "selected_bins": [
+    0,
+    1,
+    2
+  ],
+  "cap": 14.0,
+  "selected_checkpoint_sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+  "selection_mode": "cross_fd_selective_rul_bands"
+}

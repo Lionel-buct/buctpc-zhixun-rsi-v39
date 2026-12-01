@@ -1,0 +1,45 @@
+{
+  "format": "c.selective-calibration-provenance.v1",
+  "candidate_kind": "public_oof_selective_rul_calibration",
+  "correction_enabled": true,
+  "correction_format": "c.selective-rul-calibration.v1",
+  "correction_file": "correction.json",
+  "correction_sha256": "sha256:6db7f55ddcf59199cd2a0cc51ea46c25b981e000265d1e684810bf76283ae623",
+  "selected_intervals": [
+    [0.0, 30.0],
+    [30.0, 60.0],
+    [60.0, 90.0]
+  ],
+  "corrections": [
+    4.961109139655595,
+    -10.352534148582517,
+    -13.032032475789164
+  ],
+  "cap": 14.0,
+  "parent_checkpoint_sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+  "train_sha256": "sha256:fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+  "validation_sha256": "sha256:0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7",
+  "selection_audit_sha256": "sha256:d6007556cb9f6267b05894259a9321ae36a0369108ec82030e271fca15b07d01",
+  "stability_audit_sha256": "sha256:b89cdaa758788163f9442cbbfe39ca48c2f11060f90349143fef73263f966fe7",
+  "selection_protocol": "leave one complete public FD subset out; require positive calibration gain on every held-out FD; public validation reserved for the final gate",
+  "candidate_count": 210,
+  "mask_count": 25690,
+  "robust_candidate_count": 50,
+  "public_round1": {
+    "raw_rmse": 51.81323695085018,
+    "calibrated_rmse": 51.532841,
+    "worst_fd_gain": 0.011118
+  },
+  "public_10round_best": {
+    "epoch": 8,
+    "raw_rmse": 51.802231,
+    "calibrated_rmse": 51.507718,
+    "worst_fd_gain": 0.014469
+  },
+  "hidden_labels_used": false,
+  "external_data_added": false,
+  "synthetic_training_rows_added": false,
+  "validation_labels_used_for_calibration": false,
+  "platform_trial_consumed": false,
+  "notes": "The correction is bounded, input-independent, and applies only to low predicted RUL bands selected by public cross-FD training OOF validation."
+}

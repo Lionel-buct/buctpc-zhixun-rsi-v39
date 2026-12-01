@@ -1,0 +1,33 @@
+{
+  "format": "contest.abc-release.v1",
+  "release": "v39",
+  "image_tag": "buctpc-zhixun-rsi-agent:1.0.5-v39-final-abc-20261130",
+  "created_at": "2026-11-30T00:00:00+08:00",
+  "purpose": "Final submission consolidation for tasks A, B, and C",
+  "behavior_change": "none; consolidates the accepted v35 A, v37 B, and v38 C runtimes",
+  "components": {
+    "A": {
+      "runtime_version": "v35-a-boundary-router",
+      "source_record": "V35_BOUNDARY_ROUTER.md"
+    },
+    "B": {
+      "runtime_version": "v37-b-stage-guard",
+      "source_record": "V37_B_STAGE_GUARD.md"
+    },
+    "C": {
+      "runtime_version": "v38-c-selective-calibration",
+      "source_record": "V38_C_SELECTIVE_CALIBRATION.md"
+    }
+  },
+  "compliance": {
+    "uses_platform_parent_at_runtime": true,
+    "bakes_candidate_checkpoint": false,
+    "reads_hidden_labels": false,
+    "adds_external_training_data": false,
+    "uses_host_model_gateway": true,
+    "contains_external_sampling_client": false,
+    "contains_pytrio_credentials": false,
+    "public_validation_used_for_gradient_training": false,
+    "platform_trial_consumed": false
+  }
+}

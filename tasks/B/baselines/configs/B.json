@@ -1,0 +1,16 @@
+{
+  "profile": "B",
+  "task": "regression",
+  "target_unit": "minutes",
+  "classes": [],
+  "hidden": 24,
+  "seed": 42,
+  "learning_rate": 0.001,
+  "batch_size": 128,
+  "epochs": 1,
+  "input_transform": "scale_invariant_energy_share_v1",
+  "sample_weighting": [
+    "bearing_balanced"
+  ],
+  "bearing_weight_power": 3.5
+}
